@@ -2683,6 +2683,18 @@ function formatarEntendimento(texto){
 
 renderLeis();
 
+// Carrega a base inicial somente se ainda não houver dados locais.
+if (localStorage.getItem('leis') === null) {
+  fetch('./backup-leis.json')
+    .then(r => { if (!r.ok) throw new Error('Base indisponível'); return r.json(); })
+    .then(dados => {
+      if (!Array.isArray(dados) || localStorage.getItem('leis') !== null) return;
+      db = dados;
+      renderLeis();
+      try { save(); } catch (err) { console.warn('Não foi possível persistir a base inicial:', err); }
+    })
+    .catch(err => console.warn('Importe o backup manualmente se necessário:', err));
+}
 
 </script>
 
