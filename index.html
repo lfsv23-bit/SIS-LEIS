@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Estudos</title>
+<style>
+  * {
+  box-sizing: border-box;
+}
+
+.modal-content{
+  width:420px;
+  max-width:90%;
+} 
+
+body{
+  margin:0;
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:#f4f6fb
+}
+
+/* HEADER */
+header{
+  padding:15px 20px;
+  background:linear-gradient(135deg,#1e1e2f,#2b2b45);
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.2)
+}
+
+/* BOTÕES */
+button{
+  cursor:pointer;
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  background:#4CAF50;
+  color:#fff;
+  font-weight:600;
+  transition:.2s
+}
+
+button:hover{
+  transform:translateY(-1px);
+  box-shadow:0 3px 8px rgba(0,0,0,.2)
+}
+
+button.secondary{
+  background:#e0e0e0;
+  color:#333
+}
+
+/* CONTAINER */
+.container{padding:25px}
+
+/* CARDS */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px
+}
+
+.card{
+  width:220px;
+  background:#fff;
+  border-radius:14px;
+  padding:10px;
+  box-shadow:0 6px 15px rgba(0,0,0,.08);
+  cursor:pointer;
+  transition:.25s
+}
+
+.card:hover{transform:translateY(-5px)}
+
+.card img{
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:10px
+}
+
+.hidden{display:none}
+
+/* LAYOUT */
+.layout{display:flex}
+
+/* SIDEBAR */
+.sidebar{
+  width:270px;
+  background:linear-gradient(180deg,#1e1e2f,#2a2a44);
+  color:#fff;
+  height:calc(100vh - 60px);
+  overflow:auto;
+  padding:15px;
+  box-shadow:2px 0 10px rgba(0,0,0,.2)
+}
+
+.sidebar .item{
+  padding:8px 10px;
+  border-radius:8px;
+  margin-bottom:5px;
+  transition:.2s;
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+
+.sidebar .item:hover{
+  background:#3a3a5c;
+  transform:translateX(4px)
+}
+
+.sidebar .lvl1{font-weight:bold}
+.sidebar .lvl2{margin-left:10px;color:#ddd}
+.sidebar .lvl3{margin-left:20px;color:#bbb;cursor:pointer}
+
+/* CONTEÚDO */
+.content{flex:1;padding:25px}
+
+.card-block{
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,.08)
+}
+
+.title{
+  font-weight:bold;
+  margin-bottom:8px;
+  color:#333
+}
+
+.topbar{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px
+}
+
+/* ================= MODAL NOVO ================= */
+
+.modal{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(15,15,25,.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backdrop-filter:blur(8px);
+  z-index:999;
+}
+
+.modal.hidden{display:none}
+
+.modal-content{
+  width:420px;
+  background:#fff;
+  border-radius:18px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  animation:fade .25s ease;
+  overflow:hidden;
+}
+
+/* ANIMAÇÃO */
+@keyframes fade{
+  from{transform:translateY(-15px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+/* HEADER */
+.modal-header{
+  padding:18px 20px;
+  background:linear-gradient(135deg,#4CAF50,#43a047);
+  color:#fff;
+  font-weight:bold;
+  font-size:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* BODY */
+.modal-body{
+  padding:20px;
+}
+
+/* INPUTS */
+.input-group{
+  margin-bottom:15px;
+}
+
+.input-group label{
+  display:block;
+  font-size:13px;
+  margin-bottom:5px;
+  color:#555;
+  font-weight:600;
+}
+
+.input-group input,
+.input-group textarea{
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+  transition:.2s;
+  background:#fafafa;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+  outline:none;
+  border-color:#4CAF50;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(76,175,80,.15);
+}
+
+/* FILE INPUT */
+.file-input{
+  border:2px dashed #ccc;
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  font-size:13px;
+  color:#666;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.file-input:hover{
+  border-color:#4CAF50;
+  color:#4CAF50;
+}
+
+/* BOTÕES DO MODAL */
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:10px;
+}
+
+.modal-actions button{
+  padding:10px 16px;
+  border-radius:10px;
+}
+
+.btn-close{
+  background:#eee;
+  color:#333;
+}
+
+.btn-save{
+  background:#4CAF50;
+  color:#fff;
+}
+
+.card{
+  position:relative;
+}
+
+.card-actions{
+  position:absolute;
+  top:8px;
+  right:8px;
+  display:flex;
+  gap:5px;
+}
+
+.card-actions button{
+  padding:4px 6px;
+  font-size:12px;
+  border-radius:6px;
+  background:rgba(0,0,0,.6);
+}
+
+.card-actions button:hover{
+  background:#4CAF50;
+}
+
+/* SOMENTE para o modal de artigo */
+.modal textarea {
+    width: 100%;
+    min-height: 120px;
+    max-height: 250px;
+    resize: vertical;
+}
+
+.submenu{
+  margin-left: 5px;
+}
+
+.lvl1{
+  cursor:pointer;
+}
+
+.lvl2{
+  cursor:pointer;
+}
+
+.sidebar .item button{
+  background:#4CAF50;
+  border:none;
+  color:#fff;
+  border-radius:6px;
+  padding:2px 6px;
+  font-size:12px;
+  cursor:pointer;
+  opacity:0;
+  transition:.2s;
+}
+
+.sidebar .item:hover button{
+  opacity:1;
+}
+/* ========================================= */
+/* NOVO LAYOUT DOS ARTIGOS */
+/* ========================================= */
+
+.artigo-page{
+  max-width:1400px;
+  margin:auto;
+}
+
+.topo-artigo{
+  margin-bottom:25px;
+}
+
+.titulo-faixa{
+  padding:12px 16px;
+  border-radius:14px;
+  color:#fff;
+  font-size:20px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.titulo-faixa.verde{
+  background:linear-gradient(135deg,#8bc34a,#689f38);
+}
+
+.titulo-faixa.azul{
+  background:linear-gradient(135deg,#1565c0,#0d47a1);
+}
+
+.artigo-grid{
+  display:grid;
+  grid-template-columns:1.8fr 1fr;
+  gap:14px;
+}
+
+.card-estudo{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+  border:2px solid #eee;
+}
+
+.card-header{
+  padding:12px 16px;
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+}
+
+.card-header.azul{
+  background:#1565c0;
+}
+
+.card-header.verde{
+  background:#7cb342;
+}
+
+.card-header.amarelo{
+  background:#fbc02d;
+  color:#222;
+}
+
+.card-body{
+  padding:8px 10px;
+  font-size:15px;
+  line-height:1.2;
+  color:#222;
+}
+
+.destaque{
+  font-size:22px;
+  text-align:center;
+  font-weight:bold;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1000px){
+
+  .artigo-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+/* ================================= */
+/* AÇÕES DO ARTIGO */
+/* ================================= */
+
+.item-artigo{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-right:10px;
+}
+
+.artigo-acoes{
+  opacity:0;
+  display:flex;
+  gap:5px;
+  transition:.2s;
+}
+
+.item-artigo:hover .artigo-acoes{
+  opacity:1;
+}
+
+.btn-mini{
+  border:none;
+  border-radius:6px;
+  padding:3px 7px;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.btn-edit{
+  background:#2196f3;
+  color:#fff;
+}
+
+.btn-delete{
+  background:#f44336;
+  color:#fff;
+}
+
+/* ========================================= */
+/* LEITURA JURÍDICA */
+/* ========================================= */
+
+.bloco-lei{
+  padding:10px 12px;
+  border-radius:8px;
+  margin-bottom:3px;
+  border-left:4px solid transparent;
+}
+
+/* CAPUT */
+.bloco-caput{
+  background:#ffffff;
+  border-left-color:#1565c0;
+}
+
+/* INCISO */
+.bloco-inciso{
+  background:#f8f3ea;
+  border-left-color:#ff9800;
+}
+
+/* PARÁGRAFO */
+.bloco-paragrafo{
+  background:#eef8ef;
+  border-left-color:#4caf50;
+}
+
+/* ALÍNEA */
+.bloco-alinea{
+  background:#f4eefc;
+  border-left-color:#8e24aa;
+}
+
+/* ITEM */
+.bloco-item{
+  background:#eef2ff;
+  border-left-color:#6366f1;
+}
+
+.tipo-texto{
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+  margin-bottom:5px;
+  opacity:.75;
+}
+
+.texto-lei{
+  font-size:13px;
+  line-height:1.35;
+}
+
+/* ========================================= */
+/* HIERARQUIA JURÍDICA */
+/* ========================================= */
+
+.bloco-filho{
+  margin-left:22px;
+  margin-top:4px;
+  display:none;
+}
+
+.bloco-filho.ativo{
+  display:block;
+}
+
+.bloco-toggle{
+  cursor:pointer;
+  position:relative;
+  transition:.2s;
+}
+
+.bloco-toggle:hover{
+  filter:brightness(.98);
+}
+
+.bloco-toggle::before{
+  content:'▶';
+  position:absolute;
+  left:-2px;
+  top:10px;
+  font-size:10px;
+  opacity:.7;
+  transition:.2s;
+}
+
+.bloco-toggle.aberto::before{
+  transform:rotate(90deg);
+}
+
+.bloco-filho-item{
+  margin-left:22px;
+}
+
+/* ====================================== */
+/* ENTENDIMENTO INTELIGENTE */
+/* ====================================== */
+
+.ent-box{
+  margin-bottom:10px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #e5e5e5;
+  background:#fff;
+}
+
+.ent-title{
+  padding:12px 14px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:.2s;
+}
+
+.ent-title:hover{
+  filter:brightness(.97);
+}
+
+.ent-title span{
+  font-size:18px;
+}
+
+.ent-content{
+  display:none;
+  padding:12px 16px;
+  background:#fff;
+}
+
+.ent-content.active{
+  display:block;
+}
+
+.ent-item{
+  padding:8px 0;
+  border-bottom:1px dashed #eee;
+}
+
+.ent-item:last-child{
+  border-bottom:none;
+}
+
+.ent-regra{
+  background:#fff8e1;
+}
+
+.ent-inclui{
+  background:#e8f5e9;
+}
+
+.ent-nao{
+  background:#ffebee;
+}
+
+.ent-default{
+  background:#f5f5f5;
+}
+
+/* ====================================== */
+/* ELEMENTOS DIDÁTICOS */
+/* ====================================== */
+
+.ent-destaque,
+.ent-alerta,
+.ent-macete,
+.ent-obs,
+.ent-subtitulo{
+  padding:10px 12px;
+  border-radius:10px;
+  margin:10px 0;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.ent-destaque{
+  background:#e3f2fd;
+  border-left:4px solid #2196f3;
+}
+
+.ent-alerta{
+  background:#ffebee;
+  border-left:4px solid #f44336;
+  font-weight:600;
+}
+
+.ent-macete{
+  background:#e8f5e9;
+  border-left:4px solid #4caf50;
+  font-weight:600;
+}
+
+.ent-obs{
+  background:#fff8e1;
+  border-left:4px solid #ffc107;
+}
+
+.ent-subtitulo{
+  background:#f5f5f5;
+  border-left:4px solid #9e9e9e;
+  font-weight:bold;
+}
+
+.ent-separador{
+  margin:18px 0;
+  border-top:2px dashed #ddd;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>📘 leis</h2>
+ <div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+  <button onclick="goHome()" class="secondary">🏠 Início</button>
+
+  <button onclick="openModal('lei')">+ Nova Lei</button>
+
+  <button onclick="exportarBackup()" class="secondary">
+    ⬇ Exportar
+  </button>
+
+  <button onclick="document.getElementById('importFile').click()" class="secondary">
+    ⬆ Importar
+  </button>
+
+  <input type="file"
+         id="importFile"
+         accept=".json"
+         style="display:none"
+         onchange="importarBackup(event)">
+
+</div>
+</header>
+
+<div id="home" class="container">
+  <div class="cards" id="leisContainer"></div>
+</div>
+
+<div id="leiView" class="hidden">
+  <div class="layout">
+    <div class="sidebar" id="menu"></div>
+    <div class="content">
+      <div class="topbar">
+        <button onclick="openModal('titulo')">+ Título</button>
+      </div>
+      <div id="conteudo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden" onclick="outsideClick(event)">
+  <div class="modal-content" id="modalContent" onclick="event.stopPropagation()"></div>
+</div>
+
+<script>
+let db = JSON.parse(localStorage.getItem('leis')) || [];
+let currentLeiIndex = null;
+let zoomImagem = 1;
+
+function save(){localStorage.setItem('leis', JSON.stringify(db));}
+
+function goHome(){
+  document.getElementById('leiView').classList.add('hidden');
+  document.getElementById('home').classList.remove('hidden');
+  renderLeis();
+}
+
+function renderLeis(){
+  const c = document.getElementById('leisContainer');
+  c.innerHTML = '';
+
+  db.forEach((lei,i)=>{
+    c.innerHTML += `
+      <div class="card">
+
+        <div class="card-actions">
+          <button onclick="editLei(${i})">✏️</button>
+          <button onclick="deleteLei(${i})">🗑️</button>
+        </div>
+
+        <div onclick="openLei(${i})">
+          <img src="${lei.imagem || 'https://via.placeholder.com/220x130'}">
+          <h4>${lei.nome}</h4>
+          <small>${lei.descricao||''}</small>
+        </div>
+
+      </div>
+    `;
+  });
+}
+
+function openLei(i){
+  currentLeiIndex = i;
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('leiView').classList.remove('hidden');
+  if(!db[i].titulos) db[i].titulos = [];
+  renderMenu();
+  document.getElementById('conteudo').innerHTML = '<p>Selecione um artigo no menu ou crie novos itens.</p>';
+}
+
+function renderMenu(){
+  const menu = document.getElementById('menu');
+  const lei = db[currentLeiIndex];
+  let html = '';
+
+  html += `<div class="item lvl1"><b>${lei.nome}</b></div>`;
+
+  lei.titulos.forEach((t,ti)=>{
+
+    html += `
+      <div class="item lvl1" onclick="toggleTitulo(${ti})">
+        <span>▶ ${t.nome}</span>
+        <button onclick="event.stopPropagation(); openModal('capitulo', ${ti})">+</button>
+      </div>
+
+      <div id="titulo-${ti}" class="submenu hidden">
+    `;
+
+    t.capitulos.forEach((c,ci)=>{
+
+      html += `
+        <div class="item lvl2" onclick="toggleCapitulo(${ti}, ${ci})">
+          <span>▸ ${c.nome}</span>
+          <button onclick="event.stopPropagation(); openModal('artigo', ${ti}, ${ci})">+</button>
+        </div>
+
+        <div id="cap-${ti}-${ci}" class="submenu hidden">
+      `;
+
+      c.artigos.forEach((a, ai)=>{
+
+  html += `
+  
+  <div class="item lvl3 item-artigo">
+
+    <span onclick="showArtigo(${a.id})"
+          style="flex:1; cursor:pointer;">
+      ${a.nome}
+    </span>
+
+    <div class="artigo-acoes">
+
+      <button class="btn-mini btn-edit"
+              onclick="editarArtigo(${ti}, ${ci}, ${ai})">
+        ✏
+      </button>
+
+      <button class="btn-mini btn-delete"
+              onclick="excluirArtigo(${ti}, ${ci}, ${ai})">
+        🗑
+      </button>
+
+    </div>
+
+  </div>
+
+  `;
+
+});
+
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+  });
+
+  menu.innerHTML = html;
+}
+
+function toggleTitulo(ti){
+  const el = document.getElementById(`titulo-${ti}`);
+  el.classList.toggle('hidden');
+}
+
+function toggleCapitulo(ti, ci){
+  const el = document.getElementById(`cap-${ti}-${ci}`);
+  el.classList.toggle('hidden');
+}
+
+function showArtigo(id){
+
+  const lei = db[currentLeiIndex];
+
+  let art = null;
+
+  lei.titulos.forEach(t=>{
+    t.capitulos.forEach(c=>{
+      c.artigos.forEach(a=>{
+        if(a.id===id) art = a;
+      });
+    });
+  });
+
+  if(!art) return;
+
+  document.getElementById('conteudo').innerHTML = `
+
+  <div class="artigo-page">
+
+    <div class="topo-artigo">
+
+      <div class="titulo-faixa verde">
+        ${buscarTituloDoArtigo(id)}
+      </div>
+
+      <div class="titulo-faixa azul">
+        ${buscarCapituloDoArtigo(id)}
+      </div>
+
+    </div>
+
+    <div class="artigo-grid">
+
+      <!-- LEI SECA -->
+      <div class="card-estudo lei-seca">
+
+        <div class="card-header azul">
+          ${art.nome}
+        </div>
+
+       ${art.esquemas?.length ? `
+
+<div style="
+  padding:10px;
+  border-bottom:1px solid #eee;
+">
+
+  <button onclick="abrirGaleria(${id})">
+
+    🖼 Ver Esquemas (${art.esquemas.length})
+
+  </button>
+
+</div>
+
+` : ''}
+
+        <div class="card-body">
+          ${formatarTexto(art.lei)}
+        </div>
+
+      </div>
+
+      <!-- ENTENDIMENTO -->
+      <div class="card-estudo entendimento">
+
+        <div class="card-header amarelo">
+          💡 ENTENDIMENTO
+        </div>
+
+        <div class="card-body">
+          ${formatarEntendimento(art.resumo)}
+        </div>
+
+      </div>
+
+      <!-- REVISÃO -->
+      <div class="card-estudo revisao">
+
+        <div class="card-header azul">
+          📌 REVISÃO
+        </div>
+
+        <div class="card-body">
+          ${formatarEntendimento(art.revisao)}
+        </div>
+
+      </div>
+
+      <!-- MACETE -->
+      <div class="card-estudo macete">
+
+        <div class="card-header verde">
+          🧠 MACETE
+        </div>
+
+        <div class="card-body destaque">
+          ${formatarEntendimento(art.macete)}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  `;
+}
+
+function toggleBloco(id){
+
+  const elementos =
+    document.querySelectorAll(
+      `[data-parent="${id}"]`
+    );
+
+  elementos.forEach(el=>{
+
+    if(el.style.display === 'none'){
+      el.style.display = 'block';
+    }else{
+      el.style.display = 'none';
+    }
+
+  });
+
+  const pai =
+    document.querySelector(
+      `[data-target="${id}"]`
+    );
+
+  if(pai){
+    pai.classList.toggle('aberto');
+  }
+}
+
+function formatarTexto(texto){
+
+  if(!texto) return '';
+
+  const linhas = texto.split('\n');
+
+  let html = '';
+
+  let grupoAtual = null;
+  let incisoAtual = null;
+
+  linhas.forEach((linha,index)=>{
+
+    linha = linha.trim();
+
+    if(!linha) return;
+
+    // ====================================
+    // PARÁGRAFO
+    // ====================================
+
+    if(/^§/.test(linha)){
+
+      grupoAtual = `grupo_${index}`;
+
+      html += `
+
+        <div class="bloco-lei bloco-paragrafo bloco-toggle aberto"
+             onclick="toggleBloco('${grupoAtual}')"
+             data-target="${grupoAtual}">
+
+          <div class="tipo-texto">
+            § Parágrafo
+          </div>
+
+          <div class="texto-lei">
+            ${linha}
+          </div>
+
+        </div>
+
+        <div class="bloco-filho ativo"
+             id="${grupoAtual}"></div>
+
+      `;
+    }
+
+    // ====================================
+    // INCISO
+    // ====================================
+
+    else if(/^(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII|XIII|XIV|XV)\s*-/.test(linha)){
+
+      incisoAtual = `inciso_${index}`;
+
+      // INCISO DENTRO DE PARÁGRAFO
+      if(grupoAtual){
+
+        html += `
+
+          <div class="bloco-filho-item"
+               data-parent="${grupoAtual}">
+
+            <div class="bloco-lei bloco-inciso bloco-toggle"
+                 onclick="toggleBloco('${incisoAtual}')"
+                 data-target="${incisoAtual}">
+
+              <div class="tipo-texto">
+                Inciso
+              </div>
+
+              <div class="texto-lei">
+                ${linha}
+              </div>
+
+            </div>
+
+            <div class="bloco-filho"
+                 id="${incisoAtual}"></div>
+
+          </div>
+
+        `;
+      }
+
+      // INCISO NORMAL
+      else{
+
+        html += `
+
+          <div class="bloco-lei bloco-inciso">
+
+            <div class="tipo-texto">
+              Inciso
+            </div>
+
+            <div class="texto-lei">
+              ${linha}
+            </div>
+
+          </div>
+
+        `;
+      }
+    }
+
+    // ====================================
+    // ALÍNEA
+    // ====================================
+
+    else if(/^[a-z]\)/.test(linha)){
+
+      if(incisoAtual){
+
+        html += `
+
+          <div class="bloco-filho-item"
+               data-parent="${incisoAtual}">
+
+            <div class="bloco-lei bloco-alinea">
+
+              <div class="tipo-texto">
+                Alínea
+              </div>
+
+              <div class="texto-lei">
+                ${linha}
+              </div>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      else{
+
+        html += `
+
+          <div class="bloco-lei bloco-alinea">
+
+            <div class="tipo-texto">
+              Alínea
+            </div>
+
+            <div class="texto-lei">
+              ${linha}
+            </div>
+
+          </div>
+
+        `;
+      }
+    }
+
+    // ====================================
+    // CAPUT
+    // ====================================
+
+    else{
+
+      grupoAtual = null;
+      incisoAtual = null;
+
+      html += `
+
+        <div class="bloco-lei bloco-caput">
+
+          <div class="texto-lei">
+            ${linha}
+          </div>
+
+        </div>
+
+      `;
+    }
+
+  });
+
+  return html;
+}
+
+function buscarTituloDoArtigo(id){
+
+  const lei = db[currentLeiIndex];
+
+  for(let t of lei.titulos){
+
+    for(let c of t.capitulos){
+
+      for(let a of c.artigos){
+
+        if(a.id === id){
+          return t.nome;
+        }
+
+      }
+
+    }
+
+  }
+
+  return '';
+}
+
+function buscarCapituloDoArtigo(id){
+
+  const lei = db[currentLeiIndex];
+
+  for(let t of lei.titulos){
+
+    for(let c of t.capitulos){
+
+      for(let a of c.artigos){
+
+        if(a.id === id){
+          return c.nome;
+        }
+
+      }
+
+    }
+
+  }
+
+  return '';
+}
+
+function openModal(tipo, ti=null, ci=null){
+  const m = document.getElementById('modal');
+  const c = document.getElementById('modalContent');
+  m.classList.remove('hidden');
+
+  if(tipo==='lei'){
+  c.innerHTML = `
+    <div class="modal-header">
+      Nova Lei
+      <span style="cursor:pointer" onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome da Lei</label>
+        <input id="nome" placeholder="Ex: Código Penal">
+      </div>
+
+      <div class="input-group">
+        <label>Descrição</label>
+        <input id="descricao" placeholder="Breve descrição">
+      </div>
+
+      <div class="input-group">
+        <label>Imagem</label>
+        <label class="file-input">
+          Clique para escolher arquivo
+          <input type="file" id="imagem" style="display:none">
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-close" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveLei()">Salvar</button>
+      </div>
+
+    </div>
+  `;
+}
+
+  if(tipo==='titulo'){
+  c.innerHTML = `
+    <div class="modal-header">
+      Novo Título
+      <span style="cursor:pointer" onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome do Título</label>
+        <input id="nome" placeholder="Ex: TÍTULO I - DISPOSIÇÕES PRELIMINARES">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-close" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveTitulo()">Salvar</button>
+      </div>
+
+    </div>
+  `;
+}
+
+  if(tipo==='capitulo'){
+  c.innerHTML = `
+    <div class="modal-header">
+      Novo Capítulo
+      <span style="cursor:pointer" onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome do Capítulo</label>
+        <input id="nome" placeholder="Ex: CAPÍTULO I - DO ÂMBITO...">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-close" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveCapitulo(${ti})">Salvar</button>
+      </div>
+
+    </div>
+  `;
+}
+
+  if(tipo==='artigo'){
+  c.innerHTML = `
+    <div class="modal-header">
+      Novo Artigo
+      <span style="cursor:pointer" onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome do Artigo</label>
+        <input id="nome" placeholder="Ex: Art. 1º">
+      </div>
+
+      <div class="input-group">
+        <label>Lei seca</label>
+        <textarea id="lei" rows="3" placeholder="Cole aqui a lei seca"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Resumo</label>
+        <textarea id="resumo" rows="2" placeholder="Resumo"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Revisão</label>
+        <textarea id="revisao" rows="2" placeholder="Revisão"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Macete</label>
+        <textarea id="macete" rows="2" placeholder="Macete"></textarea>
+      </div>
+
+      <div class="input-group">
+  <label>Esquema Visual</label>
+
+  <input type="file"
+       id="esquema"
+       accept=".png,.jpg,.jpeg,.webp"
+       multiple>
+
+      <div class="modal-actions">
+        <button class="btn-close" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveArtigo(${ti}, ${ci})">Salvar</button>
+      </div>
+
+    </div>
+  `;
+}
+}
+
+function closeModal(){ document.getElementById('modal').classList.add('hidden'); }
+function outsideClick(e){ if(e.target.id==='modal') closeModal(); }
+
+function saveLei(){
+  const nome = document.getElementById('nome').value;
+  const descricao = document.getElementById('descricao').value;
+  const file = document.getElementById('imagem').files[0];
+
+  if(!nome) return alert('Informe o nome');
+
+  const push = (img)=>{
+    db.push({nome, descricao, imagem: img, titulos: []});
+    save(); renderLeis(); closeModal();
+  };
+
+  if(file){ const r=new FileReader(); r.onload=e=>push(e.target.result); r.readAsDataURL(file);} else push('');
+}
+
+function saveTitulo(){
+  if(currentLeiIndex===null) return alert('Abra uma lei primeiro');
+
+  const nome = document.getElementById('nome').value;
+  if(!nome) return alert('Digite o nome do título');
+
+  db[currentLeiIndex].titulos.push({ nome, capitulos: [] });
+
+  save();
+  renderMenu();
+  closeModal();
+}
+
+function saveCapitulo(ti){
+  const nome = document.getElementById('nome').value;
+  if(!nome) return alert('Digite o nome do capítulo');
+
+  db[currentLeiIndex].titulos[ti].capitulos.push({ nome, artigos: [] });
+
+  save(); renderMenu(); closeModal();
+}
+
+
+function editLei(index){
+  const lei = db[index];
+
+  const c = document.getElementById('modalContent');
+  document.getElementById('modal').classList.remove('hidden');
+
+  c.innerHTML = `
+    <div class="modal-header">
+      Editar Lei
+      <span style="cursor:pointer" onclick="closeModal()">✖</span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome da Lei</label>
+        <input id="nome" value="${lei.nome}">
+      </div>
+
+      <div class="input-group">
+        <label>Descrição</label>
+        <input id="descricao" value="${lei.descricao || ''}">
+      </div>
+
+      <div class="input-group">
+        <label>Nova Imagem (opcional)</label>
+        <input type="file" id="imagem">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-close" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="updateLei(${index})">Salvar</button>
+      </div>
+
+    </div>
+  `;
+}
+
+function updateLei(index){
+  const nome = document.getElementById('nome').value;
+  const descricao = document.getElementById('descricao').value;
+  const file = document.getElementById('imagem').files[0];
+
+  if(!nome) return alert('Informe o nome');
+
+  const salvar = (img)=>{
+    db[index].nome = nome;
+    db[index].descricao = descricao;
+    if(img) db[index].imagem = img;
+
+    save();
+    renderLeis();
+    closeModal();
+  };
+
+  if(file){
+    const r = new FileReader();
+    r.onload = e => salvar(e.target.result);
+    r.readAsDataURL(file);
+  } else {
+    salvar();
+  }
+}
+
+function deleteLei(index){
+  if(!confirm('Deseja realmente excluir esta lei?')) return;
+
+  db.splice(index,1);
+  save();
+  renderLeis();
+}
+
+
+function saveArtigo(ti, ci){
+
+  const nome =
+    document.getElementById('nome').value;
+
+  if(!nome)
+    return alert('Digite o nome do artigo');
+
+  const files =
+    document.getElementById('esquema').files;
+
+  const salvar = (imagens)=>{
+
+    db[currentLeiIndex]
+      .titulos[ti]
+      .capitulos[ci]
+      .artigos.push({
+
+        id: Date.now(),
+
+        nome,
+
+        lei:
+          document.getElementById('lei').value,
+
+        resumo:
+          document.getElementById('resumo').value,
+
+        revisao:
+          document.getElementById('revisao').value,
+
+        macete:
+          document.getElementById('macete').value,
+
+        esquemas: imagens || []
+
+      });
+
+    save();
+
+    renderMenu();
+
+    closeModal();
+
+  };
+
+  // COM IMAGENS
+  if(files.length){
+
+    let imagens = [];
+
+    let lidos = 0;
+
+    Array.from(files).forEach(file=>{
+
+      const reader = new FileReader();
+
+      reader.onload = function(e){
+
+        imagens.push(e.target.result);
+
+        lidos++;
+
+        if(lidos === files.length){
+
+          salvar(imagens);
+
+        }
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+  }
+
+  // SEM IMAGENS
+  else{
+
+    salvar([]);
+
+  }
+
+}
+
+function exportarBackup(){
+
+  const dados = JSON.stringify(db, null, 2);
+
+  const blob = new Blob([dados], {
+    type: 'application/json'
+  });
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+
+  a.href = url;
+
+  a.download = 'backup-leis.json';
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+}
+
+function importarBackup(event){
+
+  const file = event.target.files[0];
+
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e){
+
+    try{
+
+      const dados = JSON.parse(e.target.result);
+
+      if(!Array.isArray(dados)){
+        alert('Arquivo inválido.');
+        return;
+      }
+
+      db = dados;
+
+      save();
+
+      renderLeis();
+
+      alert('Backup importado com sucesso!');
+
+    }catch(err){
+
+      alert('Erro ao importar arquivo.');
+
+    }
+
+  };
+
+  reader.readAsText(file);
+
+}
+
+function editarArtigo(ti, ci, ai){
+
+  const artigo =
+    db[currentLeiIndex]
+    .titulos[ti]
+    .capitulos[ci]
+    .artigos[ai];
+
+  const c =
+    document.getElementById('modalContent');
+
+  document.getElementById('modal')
+    .classList.remove('hidden');
+
+  c.innerHTML = `
+
+    <div class="modal-header">
+      Editar Artigo
+
+      <span style="cursor:pointer"
+            onclick="closeModal()">
+        ✖
+      </span>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="input-group">
+        <label>Nome do Artigo</label>
+
+        <input id="nome"
+               value="${artigo.nome}">
+      </div>
+
+      <div class="input-group">
+        <label>Lei seca</label>
+
+        <textarea id="lei">${artigo.lei || ''}</textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Resumo</label>
+
+        <textarea id="resumo">${artigo.resumo || ''}</textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Revisão</label>
+
+        <textarea id="revisao">${artigo.revisao || ''}</textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Macete</label>
+
+        <textarea id="macete">${artigo.macete || ''}</textarea>
+      </div>
+
+      <div class="input-group">
+
+        <label>Alterar Esquema Visual</label>
+
+        <input type="file"
+       id="esquema"
+       accept=".png,.jpg,.jpeg,.webp"
+       multiple>
+
+      ${artigo.esquema ? `
+
+        <div style="
+          margin-top:8px;
+          padding:8px 10px;
+          border-radius:8px;
+          background:#eef8ef;
+          color:#2e7d32;
+          font-size:13px;
+          font-weight:600;
+        ">
+
+          🖼 Esquema visual cadastrado
+
+        </div>
+
+      ` : ''}
+
+      <div class="modal-actions">
+
+        <button class="btn-delete"
+                onclick="excluirArtigo(${ti}, ${ci}, ${ai})">
+
+          Excluir
+
+        </button>
+
+        <button class="btn-close"
+                onclick="closeModal()">
+
+          Cancelar
+
+        </button>
+
+        <button class="btn-save"
+                onclick="salvarEdicaoArtigo(${ti}, ${ci}, ${ai})">
+
+          Salvar
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+}
+
+function salvarEdicaoArtigo(ti, ci, ai){
+const btn =
+  document.querySelector('.btn-save');
+
+btn.disabled = true;
+
+btn.innerText = 'Salvando...';
+  const artigo =
+    db[currentLeiIndex]
+    .titulos[ti]
+    .capitulos[ci]
+    .artigos[ai];
+
+  const files =
+    document.getElementById('esquema').files;
+
+  const salvar = (novasImagens)=>{
+
+    artigo.nome =
+      document.getElementById('nome').value;
+
+    artigo.lei =
+      document.getElementById('lei').value;
+
+    artigo.resumo =
+      document.getElementById('resumo').value;
+
+    artigo.revisao =
+      document.getElementById('revisao').value;
+
+    artigo.macete =
+      document.getElementById('macete').value;
+
+    // converte artigo antigo
+    if(!Array.isArray(artigo.esquemas)){
+
+      artigo.esquemas =
+        artigo.esquema
+        ? [artigo.esquema]
+        : [];
+
+    }
+
+   // substitui pelas novas
+if(novasImagens){
+
+  artigo.esquemas = novasImagens;
+
+}
+
+save();
+
+renderMenu();
+
+setTimeout(()=>{
+
+  closeModal();
+
+  showArtigo(artigo.id);
+
+  btn.innerText = 'Salvar';
+
+  btn.disabled = false;
+
+},100);
+
+};
+
+
+  // COM IMAGENS
+  if(files.length){
+
+    let imagens = [];
+
+    let lidos = 0;
+
+    Array.from(files).forEach(file=>{
+
+      const reader = new FileReader();
+
+      reader.onload = function(e){
+
+        imagens.push(e.target.result);
+
+        lidos++;
+
+        if(lidos === files.length){
+
+          salvar(imagens);
+
+        }
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+  }
+
+  // SEM TROCAR IMAGENS
+  else{
+
+    salvar(null);
+
+  }
+
+}
+
+function excluirArtigo(ti, ci, ai){
+
+  if(!confirm('Deseja excluir este artigo?'))
+    return;
+
+  db[currentLeiIndex]
+    .titulos[ti]
+    .capitulos[ci]
+    .artigos
+    .splice(ai,1);
+
+  save();
+
+  renderMenu();
+
+  document.getElementById('conteudo')
+    .innerHTML =
+    '<p>Artigo excluído.</p>';
+
+  closeModal();
+}
+
+function abrirEsquema(img){
+
+  const modal =
+    document.getElementById('modal');
+
+  const content =
+    document.getElementById('modalContent');
+
+  modal.classList.remove('hidden');
+
+  content.innerHTML = `
+
+    <div class="modal-header">
+
+      Esquema Visual
+
+      <span style="cursor:pointer"
+            onclick="closeModal()">
+
+        ✖
+
+      </span>
+
+    </div>
+
+    <div class="modal-body"
+         style="text-align:center;">
+
+      <img src="${img}"
+
+           style="
+             max-width:100%;
+             border-radius:12px;
+             box-shadow:0 6px 20px rgba(0,0,0,.15);
+           ">
+
+    </div>
+
+  `;
+}
+
+
+function abrirGaleria(id){
+
+  const lei = db[currentLeiIndex];
+
+  let art = null;
+
+  lei.titulos.forEach(t=>{
+    t.capitulos.forEach(c=>{
+      c.artigos.forEach(a=>{
+        if(a.id===id) art = a;
+      });
+    });
+  });
+
+  if(!art) return;
+
+  const modal =
+    document.getElementById('modal');
+
+  const content =
+    document.getElementById('modalContent');
+
+  modal.classList.remove('hidden');
+
+  content.innerHTML = `
+
+    <div class="modal-header">
+
+      Esquemas Visuais
+
+      <span style="cursor:pointer"
+            onclick="closeModal()">
+        ✖
+      </span>
+
+    </div>
+
+    <div class="modal-body"
+         style="
+           max-height:75vh;
+           overflow:auto;
+         ">
+
+      ${art.esquemas.map((img,index)=>`
+
+  <img src="${img}"
+
+       onclick="
+         abrirImagemGrande(
+           ${id},
+           ${index}
+         )
+       "
+
+       style="
+         width:100%;
+         margin-bottom:15px;
+         border-radius:12px;
+         box-shadow:0 4px 12px rgba(0,0,0,.12);
+         cursor:pointer;
+         transition:.2s;
+       "
+
+       onmouseover="
+         this.style.transform='scale(1.01)'
+       "
+
+       onmouseout="
+         this.style.transform='scale(1)'
+       ">
+
+`).join('')}
+
+    </div>
+
+  `;
+}
+
+function abrirImagemGrande(id, index){
+
+  zoomImagem = 1;
+
+  const lei = db[currentLeiIndex];
+
+  let art = null;
+
+  lei.titulos.forEach(t=>{
+    t.capitulos.forEach(c=>{
+      c.artigos.forEach(a=>{
+        if(a.id===id) art = a;
+      });
+    });
+  });
+
+  if(!art) return;
+
+  const img = art.esquemas[index];
+
+  const modal =
+    document.getElementById('modal');
+
+  const content =
+    document.getElementById('modalContent');
+
+  modal.classList.remove('hidden');
+
+  content.innerHTML = `
+
+    <div class="modal-header">
+
+      Visualizador de Imagem
+
+      <span style="
+        cursor:pointer;
+        font-size:20px;
+      "
+      onclick="closeModal()">
+        ✖
+      </span>
+
+    </div>
+
+    <div class="modal-body"
+         style="
+           text-align:center;
+           background:#111;
+         ">
+
+      <div style="
+        overflow:auto;
+        max-height:70vh;
+        padding:10px;
+      ">
+
+        <img src="${img}"
+
+             id="imgVisualizador"
+
+             style="
+               max-width:100%;
+               border-radius:12px;
+               box-shadow:0 10px 30px rgba(0,0,0,.35);
+               transition:.2s;
+               transform:scale(1);
+             ">
+
+      </div>
+
+      <div style="
+        margin-top:20px;
+        display:flex;
+        gap:10px;
+        justify-content:center;
+        flex-wrap:wrap;
+      ">
+
+        <button onclick="
+          abrirGaleria(${id})
+        ">
+
+          ⬅ Voltar
+
+        </button>
+
+        <button onclick="
+  abrirVisualizador('${img}')
+">
+
+  👁 Visualizar
+
+</button>
+
+        <a href="${img}"
+           download="esquema.png">
+
+          <button>
+            ⬇ Salvar
+          </button>
+
+        </a>
+
+        <button onclick="
+          imprimirImagem('${img}')
+        ">
+
+          🖨 Imprimir
+
+        </button>
+
+        <button style="
+          background:#f44336;
+        "
+
+        onclick="
+          excluirImagem(
+            ${id},
+            ${index}
+          )
+        ">
+
+          🗑 Excluir
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+}
+
+function imprimirImagem(img){
+
+  const janela = window.open('');
+
+  janela.document.write(`
+
+    <html>
+
+      <head>
+
+        <title>Impressão</title>
+
+        <style>
+
+          body{
+            margin:0;
+            text-align:center;
+          }
+
+          img{
+            width:100%;
+          }
+
+        </style>
+
+      </head>
+
+      <body>
+
+        <img src="${img}">
+
+        <script>
+
+          window.onload = function(){
+
+            window.print();
+
+          }
+
+        <\/script>
+
+      </body>
+
+    </html>
+
+  `);
+
+  janela.document.close();
+
+}
+
+function excluirImagem(id, index){
+
+  if(!confirm('Excluir esta imagem?'))
+    return;
+
+  const lei = db[currentLeiIndex];
+
+  let art = null;
+
+  lei.titulos.forEach(t=>{
+    t.capitulos.forEach(c=>{
+      c.artigos.forEach(a=>{
+        if(a.id===id) art = a;
+      });
+    });
+  });
+
+  if(!art) return;
+
+  art.esquemas.splice(index,1);
+
+  save();
+
+  closeModal();
+
+  abrirGaleria(id);
+
+}
+
+function aumentarZoom(){
+
+  zoomImagem += 0.2;
+
+  atualizarZoom();
+
+}
+
+function diminuirZoom(){
+
+  zoomImagem -= 0.2;
+
+  if(zoomImagem < 0.2){
+    zoomImagem = 0.2;
+  }
+
+  atualizarZoom();
+
+}
+
+function resetarZoom(){
+
+  zoomImagem = 1;
+
+  atualizarZoom();
+
+}
+
+function atualizarZoom(){
+
+  const img =
+    document.getElementById('imgVisualizador');
+
+  if(img){
+
+    img.style.transform =
+      `scale(${zoomImagem})`;
+
+  }
+
+}
+
+function abrirVisualizador(img){
+
+  const novaJanela =
+    window.open('', '_blank');
+
+  novaJanela.document.write(`
+
+    <html>
+
+      <head>
+
+        <title>Visualizador</title>
+
+        <style>
+
+          body{
+
+            margin:0;
+            background:#111;
+            overflow:hidden;
+            display:flex;
+            flex-direction:column;
+            height:100vh;
+            font-family:Arial;
+
+          }
+
+          .toolbar{
+
+            padding:10px;
+            background:#1e1e1e;
+            display:flex;
+            gap:10px;
+            justify-content:center;
+
+          }
+
+          button{
+
+            padding:8px 14px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:bold;
+
+          }
+
+          .viewer{
+
+            flex:1;
+            overflow:auto;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+
+          }
+
+          img{
+
+            max-width:100%;
+            transition:.2s;
+            transform:scale(1);
+
+          }
+
+        </style>
+
+      </head>
+
+      <body>
+
+        <div class="toolbar">
+
+          <button onclick="zoomIn()">
+            🔍+
+          </button>
+
+          <button onclick="zoomOut()">
+            🔍-
+          </button>
+
+          <button onclick="resetZoom()">
+            🎯 Resetar
+          </button>
+
+          <button onclick="window.print()">
+            🖨 Imprimir
+          </button>
+
+          <button onclick="downloadImg()">
+            ⬇ Salvar
+          </button>
+
+        </div>
+
+        <div class="viewer">
+
+          <img id="img"
+     src="${img}"
+
+     style="
+       max-width:100%;
+       transition:.2s;
+       transform:scale(1);
+       cursor:grab;
+       user-select:none;
+     ">
+
+        </div>
+
+        <script>
+
+          let zoom = 1;
+          let isDragging = false;
+
+let startX;
+let startY;
+
+let translateX = 0;
+let translateY = 0;
+
+          const img =
+            document.getElementById('img');
+
+          function zoomIn(){
+
+            zoom += 0.2;
+
+            atualizar();
+
+          }
+
+          function zoomOut(){
+
+            zoom -= 0.2;
+
+            if(zoom < 0.2)
+              zoom = 0.2;
+
+            atualizar();
+
+          }
+
+          function resetZoom(){
+
+            zoom = 1;
+
+            atualizar();
+
+          }
+
+          function atualizar(){
+
+  img.style.transform =
+    'translate('
+    + translateX + 'px,'
+    + translateY + 'px)'
+    + ' scale(' + zoom + ')';
+
+}
+
+img.addEventListener('mousedown', e=>{
+
+  isDragging = true;
+
+  startX = e.clientX - translateX;
+  startY = e.clientY - translateY;
+
+  img.style.cursor = 'grabbing';
+
+});
+
+window.addEventListener('mouseup', ()=>{
+
+  isDragging = false;
+
+  img.style.cursor = 'grab';
+
+});
+
+window.addEventListener('mousemove', e=>{
+
+  if(!isDragging) return;
+
+  translateX = e.clientX - startX;
+  translateY = e.clientY - startY;
+
+  atualizar();
+
+});
+
+          function downloadImg(){
+
+            const a =
+              document.createElement('a');
+
+            a.href = img.src;
+
+            a.download = 'esquema.png';
+
+            a.click();
+
+          }
+
+        <\/script>
+
+      </body>
+
+    </html>
+
+  `);
+
+  novaJanela.document.close();
+
+}
+
+function toggleEntendimento(id){
+
+  const el =
+    document.getElementById(id);
+
+  if(!el) return;
+
+  el.classList.toggle('active');
+
+}
+
+function formatarEntendimento(texto){
+
+  if(!texto) return '';
+
+  const linhas =
+    texto.split('\n');
+
+  let html = '';
+
+  let grupoAtual = null;
+  let conteudoAtual = [];
+
+  let contador = 0;
+
+  function fecharGrupo(){
+
+    if(!grupoAtual) return;
+
+    contador++;
+
+    let classe = 'ent-default';
+
+    const titulo =
+      grupoAtual.toLowerCase();
+
+    if(titulo.includes('regra')){
+      classe = 'ent-regra';
+    }
+
+    else if(titulo.includes('inclui')){
+      classe = 'ent-inclui';
+    }
+
+    else if(
+      titulo.includes('não') ||
+      titulo.includes('nao')
+    ){
+      classe = 'ent-nao';
+    }
+
+    html += `
+
+      <div class="ent-box ${classe}">
+
+        <div class="ent-title"
+             onclick="toggleEntendimento('ent_${contador}')">
+
+          ${grupoAtual}
+
+          <span>▾</span>
+
+        </div>
+
+        <div class="ent-content active"
+             id="ent_${contador}">
+
+          ${conteudoAtual.join('')}
+
+        </div>
+
+      </div>
+
+    `;
+
+  }
+
+  linhas.forEach(linha=>{
+
+    linha = linha.trim();
+
+    if(!linha) return;
+
+    // ======================================
+    // TÍTULO
+    // ======================================
+
+    if(linha.startsWith('#')){
+
+      fecharGrupo();
+
+      grupoAtual =
+        linha.replace('#','').trim();
+
+      conteudoAtual = [];
+
+    }
+
+    // ======================================
+    // ITEM
+    // ======================================
+
+    else if(linha.startsWith('-')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-item">
+
+          • ${linha.replace('-','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // DESTAQUE
+    // ======================================
+
+    else if(linha.startsWith('>')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-destaque">
+
+          🔵 ${linha.replace('>','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // OBSERVAÇÃO
+    // ======================================
+
+    else if(linha.startsWith('*')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-obs">
+
+          🟡 ${linha.replace('*','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // ALERTA
+    // ======================================
+
+    else if(linha.startsWith('!')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-alerta">
+
+          🔴 ${linha.replace('!','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // MACETE
+    // ======================================
+
+    else if(linha.startsWith('@')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-macete">
+
+          🧠 ${linha.replace('@','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // SUBTÍTULO
+    // ======================================
+
+    else if(linha.startsWith('=')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-subtitulo">
+
+          ${linha.replace('=','').trim()}
+
+        </div>
+
+      `);
+
+    }
+
+    // ======================================
+    // SEPARADOR
+    // ======================================
+
+    else if(linha.startsWith('~')){
+
+      conteudoAtual.push(`
+
+        <div class="ent-separador"></div>
+
+      `);
+
+    }
+
+    // ======================================
+    // TEXTO NORMAL
+    // ======================================
+
+    else{
+
+      conteudoAtual.push(`
+
+        <div class="ent-item">
+
+          ${linha}
+
+        </div>
+
+      `);
+
+    }
+
+  });
+
+  fecharGrupo();
+
+  return html;
+}
+
+renderLeis();
+
+
+</script>
+
+</body>
+</html>
